@@ -1,6 +1,6 @@
 # Ecosystem-sequencing
 
-__Article:__ Unpublished
+__Article:__ Ecosytem sequencing of the boreal forest mycobiome reveals high substrate specificity (unpublished)
 
 __Authors:__ Markus Osaland Fjelde<sup>1*</sup>, Håvard Kauserud<sup>1</sup>, Rune Halvorsen<sup>3</sup>, Celina Nilsen<sup>1</sup>, Heidi Sjursen Konestabo<sup>4</sup>, Inger Skrede<sup>1</sup>, Sundy Maurice<sup>1,</sup><sup>2*</sup>
 
