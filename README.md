@@ -20,8 +20,10 @@ __Responsibility:__ MOF is responsible for writing code and analyses of data.
 
 __Files__ 
 
-_OTU_processing –_ 
+_R scripts –_ this folder contains all R scripts used for analyses and data processsing in the paper.
 
-_X –_  
+_data –_ this folder contains all data needed to run R scripts. Data generation is thoroughly described in the manuscript. s
 
-_Y –_ 
+
+
+
