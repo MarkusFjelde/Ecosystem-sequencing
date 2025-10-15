@@ -6,15 +6,15 @@
 #MUMU, and taxonomic annotation with SINTAX. 
 ################################################################################
 #Read OTU table:
-OTU <- read.delim("~/Desktop/wd/data/OTU_table_raw.txt", header = TRUE)
+OTU <- read.delim("~/data/OTU_table_raw.txt", header = TRUE)
 
 #================================METADATA======================================#.
 #Read sample metadata file containing the link between bioinformatic (S001-S00n)
 #and the Identifier sample names on the form site_foresttype_substrate_running#_R#:
-sample_metadata <- read_excel("~/Desktop/wd/data/sample_metadata.xlsx", sheet = 1)
+sample_metadata <- read_excel("/data/sample_metadata.xlsx", sheet = 1)
 
 #Read in mapping file (for substrate annotation):
-mapping_df <- read_excel("~/Desktop/wd/data/sample_type_mapping.xlsx", sheet = 2)
+mapping_df <- read_excel("/data/sample_type_mapping.xlsx", sheet = 2)
 
 #Add forest-type information to new column based on string presence of 'NN' or 'CC'
 #in "ID":
@@ -309,6 +309,6 @@ NN_meta <- NN_meta %>% mutate(site = "NN")
 ################################################################################
 #Write metadata, OTU-table, and long format:
 write_csv(NN_meta, "/data/NN_metadata.csv")
-write_csv(otu_rarified_df_NN, "~/data/NN_rarefied_OTU_table.csv")
+write_csv(otu_rarified_df_NN, "/data/NN_rarefied_OTU_table.csv")
 write_csv(otu_rarified_long_NN, "/data/NN_long_OTU.csv")
 write.csv("/data/OTU_table_no_normalization.csv")
