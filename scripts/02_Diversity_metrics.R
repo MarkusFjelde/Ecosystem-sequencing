@@ -5,8 +5,8 @@
 #diversity metrics using vegan. 
 ################################################################################
 #Read the data: 
-otu_data <- read.csv("~/data/NN_long_OTU.csv")
-otu_data_sq <- read.csv("~/data/NN_rarefied_OTU_table.csv")
+otu_data <- read.csv("/data/NN_long_OTU.csv")
+otu_data_sq <- read.csv("/data/NN_rarefied_OTU_table.csv")
 
 #Get the species column and make OTU table
 sample_columns_div <- grep("^S\\d+", names(otu_data_sq), value = TRUE)
