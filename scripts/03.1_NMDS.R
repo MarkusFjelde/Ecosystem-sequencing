@@ -82,7 +82,7 @@ plot_data_nmds <- data.frame(Sample = colnames(nmds_subst),
                             #gnmds4 = mds.best$points[,4]) #For DCA comparioson k = 4
 
 #Merge sample metadata (site information) to plot data:
-site_info <- otu_rarefied_long_NN %>% filter(!Sample %in% exclude_main_NDMS) %>% 
+site_info <- otu_data %>% filter(!Sample %in% exclude_main_NDMS) %>% 
   dplyr::select(Sample, Substrate, Category, site, ID) %>%
   distinct()
 
