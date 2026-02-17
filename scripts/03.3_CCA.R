@@ -38,3 +38,14 @@ CCA2
 #Testing if this is more than attributable to a random variable: 
 CCA_m2 <- permutest(CCA2,permutations=999)
 CCA_m2
+
+###PERMANOVA test for site vs. substrate effects:####
+
+#First we hellinger transform our OTU-table:
+cca_otu_hel <- decostand(cca_otu, method = "hellinger")
+
+#Then run the permanova test:
+adonis_res <- adonis2(cca_otu_hel ~ substrate_fact + site_fact,
+                      permutations = 999,
+                      method = "euclidean", 
+                      by = "margin")
