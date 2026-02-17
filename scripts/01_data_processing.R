@@ -5,16 +5,15 @@
 #filtering with ITSx, clustering with VSEARCH, accounting for oversplitting with 
 #MUMU, and taxonomic annotation with SINTAX. 
 ################################################################################
-#Read OTU table:
-OTU <- read.delim("~/data/OTU_table_raw.txt", header = TRUE)
-
+#Read OTU table: 
+OTU <- read.delim("data/OTU_table_raw.txt", header = TRUE)
 #================================METADATA======================================#.
 #Read sample metadata file containing the link between bioinformatic (S001-S00n)
 #and the Identifier sample names on the form site_foresttype_substrate_running#_R#:
-sample_metadata <- read_excel("/data/sample_metadata.xlsx", sheet = 1)
+sample_metadata <- read_excel("data/sample_metadata.xlsx", sheet = 1)
 
 #Read in mapping file (for substrate annotation):
-mapping_df <- read_excel("/data/sample_type_mapping.xlsx", sheet = 2)
+mapping_df <- read_excel("data/sample_type_mapping.xlsx", sheet = 2)
 
 #Add forest-type information to new column based on string presence of 'NN' or 'CC'
 #in "ID":
@@ -233,26 +232,6 @@ hist(specnumber(t(otu_rarified_df)))
 #And plot using ggplot2. This is for Supplementary Fig 3. 
 rarecurve_data <- rarecurve(t(otu_rar), step = 1000) 
 
-# Prepare the plotting data using map_dfr:
-plot_data <- map_dfr(rarecurve_data, bind_rows) %>% 
-  bind_cols(Sample = rownames(t(otu_rar)), .) %>% 
-  pivot_longer(-Sample) %>% 
-  drop_na() %>% 
-  mutate(n_seqs = as.numeric(str_replace(name, "N", ""))) %>% 
-  select(-name) %>% 
-  left_join(., NN_meta, by = "Sample") %>% 
-  filter(!Substrate == "NA") 
-
-# Set the factor levels for Substrate based on final_order
-plot_data$Substrate <- factor(plot_data$Substrate, levels = final_order)
-
-# Generate plot accumulation curves per substrate:
-ggplot(plot_data, aes(x = n_seqs, y = value, group = Sample, color = Substrate)) +
-  geom_line() +
-  facet_wrap(~Substrate, scales = "free", ncol = 4) +
-  scale_color_manual(values = substrate_colors) +
-  theme(legend.position = "none")
-
 ################################################################################
 #===========================Make Rarefied OTU table============================#
 #Get OTUId as a column: 
@@ -280,8 +259,13 @@ otu_rarified_long <- otu_rarified_long %>%
 otu_rarified_long <- otu_rarified_long %>%
   mutate(site = ifelse(Substrate == "Pond" & site == "CC", "NN", site))
 
+#Get strings of all Samples:
+SampleNN <- otu_rarified_long %>% dplyr::distinct(Sample)
+
 #NN metadata:
-NN_meta <- sample_metadata %>% filter(Sample %in% otu_rarefied_long_NN$Sample)
+NN_meta <- sample_metadata %>% 
+  mutate(site = ifelse(Substrate == "Pond" & site == "CC", "NN", site)) %>% 
+  filter(Sample %in% pull(SampleNN, Sample) & site == "NN")
 
 #Filter only NN samples
 otu_rarified_df_NN <- otu_rarified_df %>%
@@ -306,9 +290,31 @@ otu_rarified_long_NN <- otu_rarified_long_NN %>%
 #All is NN:
 otu_rarified_long_NN <- otu_rarified_long_NN %>% mutate(site = "NN")
 NN_meta <- NN_meta %>% mutate(site = "NN")
+
+################################################################################
+#Accumulation curves per substrate plots. 
+# Prepare the plotting data using map_dfr:
+plot_data <- map_dfr(rarecurve_data, bind_rows) %>% 
+  bind_cols(Sample = rownames(t(otu_rar)), .) %>% 
+  pivot_longer(-Sample) %>% 
+  drop_na() %>% 
+  mutate(n_seqs = as.numeric(str_replace(name, "N", ""))) %>% 
+  select(-name) %>% 
+  left_join(., NN_meta, by = "Sample") %>% 
+  filter(!Substrate == "NA") 
+
+# Set the factor levels for Substrate based on final_order
+plot_data$Substrate <- factor(plot_data$Substrate, levels = final_order)
+
+# Generate plot accumulation curves per substrate:
+ggplot(plot_data, aes(x = n_seqs, y = value, group = Sample, color = Substrate)) +
+  geom_line() +
+  facet_wrap(~Substrate, scales = "free", ncol = 4) +
+  scale_color_manual(values = substrate_colors) +
+  theme(legend.position = "none")
 ################################################################################
 #Write metadata, OTU-table, and long format:
-write_csv(NN_meta, "/data/NN_metadata.csv")
-write_csv(otu_rarified_df_NN, "/data/NN_rarefied_OTU_table.csv")
-write_csv(otu_rarified_long_NN, "/data/NN_long_OTU.csv")
-write.csv("/data/OTU_table_no_normalization.csv")
+write_csv(NN_meta, "data/NN_metadata.csv")
+write_csv(otu_rarified_df_NN, "data/NN_rarefied_OTU_table.csv")
+write_csv(otu_rarified_long_NN, "data/NN_long_OTU.csv")
+write.csv("data/OTU_table_no_normalization.csv")
