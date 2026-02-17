@@ -1,7 +1,7 @@
 ################################################################################
 #This script performs Constrained Correspondence Analysis (CCA), using the two 
 #categorical explanatory variables (1) loc: geographic location of study site, a 
-#string corresponding to the given site, (2) Substrate (the focal factory), 
+#string corresponding to the given site, (2) Substrate (the focal factor), 
 #consisting of strings corresponding to each sample's substrate (26 levels).
 ################################################################################
 #Read data:
