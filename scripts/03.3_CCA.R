@@ -1,8 +1,9 @@
 ################################################################################
-#This script performs Constrained Correspondence Analysis (CCA), using the two 
-#categorical explanatory variables (1) loc: geographic location of study site, a 
-#string corresponding to the given site, (2) Substrate (the focal factor), 
-#consisting of strings corresponding to each sample's substrate (26 levels).
+#This script performs Constrained Correspondence Analysis (CCA) and
+#PERMANOVA, using the two categorical explanatory variables (1) loc: geographic
+#location of study site, a string corresponding to the given site
+#(2) Substrate (the focal factor),consisting of strings corresponding to
+#each sample's substrate (26 levels).
 ################################################################################
 #Read data:
 NN_meta <- read.csv("~/data/NN_metadata.csv")
@@ -18,34 +19,33 @@ cca_otu <- t(nmds_subst)
 
 #We find the variation attributed to SITE:
 #Site (locality): explains 0.8264 intertia units (out of a total of 94.4320 units)
-CCA0<-cca(cca_otu~site_fact) 
-CCA0
+#CCA0<-cca(cca_otu~site_fact) 
+#CCA0
 
 #We find the variation attributed to Substrate:
 #Substrate: explains 12.6146 intertia units (out of a total of 94.4320 units)
-CCA1<-cca(cca_otu~substrate_fact) 
-CCA1$CCA$eig
+#CCA1<-cca(cca_otu~substrate_fact) 
+#CCA1$CCA$eig
 
 #Testing if this is more than attributable to a random variable: 
-CCA_m1 <- permutest(CCA0,permutations=999)  
-CCA_m1
+#CCA_m1 <- permutest(CCA0,permutations=999)  
+#CCA_m1
 
 #Final CCA conditioning on site (locality) to remove this variation:
 #Looking only at variation attributable to Substrate: 
-CCA2 <- cca(cca_otu ~ substrate_fact + Condition(site_fact))
-CCA2
+#CCA2 <- cca(cca_otu ~ substrate_fact + Condition(site_fact))
+#CCA2
 
 #Testing if this is more than attributable to a random variable: 
-CCA_m2 <- permutest(CCA2,permutations=999)
-CCA_m2
+#CCA_m2 <- permutest(CCA2,permutations=999)
+#CCA_m2
 
-###PERMANOVA test for site vs. substrate effects:####
-
-#First we hellinger transform our OTU-table:
+###PERMANOVA for site vs. substrate effects:####
+#First we hellinger transform OTU-table:
 cca_otu_hel <- decostand(cca_otu, method = "hellinger")
 
-#Then run the permanova test:
-adonis_res <- adonis2(cca_otu_hel ~ substrate_fact + site_fact,
-                      permutations = 999,
-                      method = "euclidean", 
-                      by = "margin")
+#Run PERMANOVA with 999 permutation, bray and sequential (by=terms):
+adonis_res <- adonis2(cca_otu_hel ~ substrate_fact + site_fact, 
+                      permutations = 999, 
+                      method = "bray",
+                      by ="terms")
