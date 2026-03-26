@@ -7,8 +7,8 @@ library(wesanderson); library(pals); library(ggpubr); library(vegan); library(pa
 library(devtools); library(lmtest); library(car); library(rstatix); library(broom)
 library(tidyverse); library(readxl); library(tidyr); library(stringr); library(ggrepel);
 library(gamlss); library(glmmTMB); library(DHARMa); library(ggplot2); library(plotrix)
-library(broom.mixed); library(ggeffects); library(MicroNiche); library(tidyverse); 
-library(emmeans); library(scales); library(forcats); library(ggside); library(gplots);
+library(broom.mixed); library(ggeffects); library(MicroNiche); library(tidyverse); library(colorspace);
+library(emmeans); library(scales); library(forcats); library(ggside); library(gplots);library(ggordiplots)
 library(ragg); library(dendextend); library(reshape2); library(ggraph); library(tidygraph);
 library(igraph); library(graphlayouts); library(oaqc); library(ggnewscale); library(pheatmap)
 ############################################################################################
@@ -103,3 +103,6 @@ class_colors <- c(
 
 #Order of classes:
 class_order <- names(class_colors)
+
+#Paired colors:
+paircols <- wes_palette("Zissou1")
