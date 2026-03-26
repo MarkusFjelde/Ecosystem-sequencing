@@ -120,7 +120,7 @@ saveRDS(plot_data_nmds, "~/data/nmds_axes_k2.rds")
 #plot_data_nmds <- readRDS("~/Dropbox/Jobb/PHD/R/P2_3/nmds_axes_plot_data_k2_current_28_05.rds")
 
 #Compute the species scores from NMDS plot scores:
-species_scores <- wascores(plot_data_nmds[,2:3], t(nmds_subst))
+species_scores <- vegan::wascores(plot_data_nmds[,2:3], t(nmds_subst))
 
 #As dataframe: 
 species_scores_df <- as.data.frame(species_scores)
@@ -137,13 +137,39 @@ species_scores_df <- left_join(species_scores_df, niche_stats, by = "OTUId")
 
 #Fit a smooth GAM model with ordisurf to show the number of substrates as isolines on top of the 
 #species scores ordination. (Used for SFig8e):
-sf2 <- ordisurf(species_scores ~ species_scores_df$n_substrates, data = species_scores_df, plot = FALSE,
-                     method = "ML", select = TRUE, family = "poisson")
+#sf2 <- ordisurf(species_scores ~ species_scores_df$n_substrates, data = species_scores_df, plot = FALSE,
+#                     method = "ML", select = TRUE, family = "poisson")
 
 #Plot the species scores and overlay the sf2 model:
-plot(species_scores, scaling = 3, col = "gray")
-plot(sf2, col = "red", add = TRUE)
+#plot(species_scores, scaling = 3, col = "gray")
+#plot(sf2, col = "red", add = TRUE)
+#==============================================================================#
+#Fit a smooth GAM model with ordisurf to show levin's Bn, n_substrate, and  
+#OTU occurence asisolines on top of the species scores ordination using 
+#gg_ordisurf:
 
+#Remove NAs from data:
+sp_te <- species_scores_df %>% drop_na()
+
+#select relevant variables:
+sp_te_ord <- sp_te %>% select(OTUId, gnmds1, gnmds2)
+
+#Make suitable for ordisurf:
+rownames(sp_te_ord) <- sp_te_ord$OTUId 
+sp_te_ord <- sp_te_ord[,-1]
+
+#Bn
+gg_ordisurf(ord = sp_te_ord, env.var = sp_te$Bn, 
+            binwidth = 0.009, pt.size = sp_te$n_cats,
+            var.label = "Levin's niche breadth")
+#Substrate
+gg_ordisurf(ord = sp_te_ord, env.var = sp_te$n_substrates, 
+            binwidth = 0.5, pt.size = sp_te$n_cats,
+            var.label = "Number of substrates")
+#OTU occurence
+gg_ordisurf(ord = sp_te_ord, env.var = sp_te$Occurence, 
+            binwidth = 2,
+            var.label = "OTU occurence")
 #==============================================================================#
 #These next steps executes the steps involved in creating FIG4c-d,
 #Species scores ordinations of the 4 main (high) abundance Phyla with 
@@ -151,11 +177,12 @@ plot(sf2, col = "red", add = TRUE)
 #scores to create the ordination in Fig5d (sizing points by number of substrates, 
 #and coloring by number of categories). The plot scores are use in the category-
 #based plot in Fig5d.
-
+species_scores_df
 #Plot for Fig5d:
 species_scores_df %>% 
+  drop_na() %>% 
   ggplot(aes(x = gnmds1, y = gnmds2)) +
-  geom_point(alpha = 0.7, shape = 21, stroke=0.1, aes(fill = n_cats, size = n_substrates)) +
+  geom_point(alpha = 0.4, shape = 21, stroke=0.1, aes(fill = n_substrates, size = Bn)) +
   scale_fill_viridis_c(option = "magma")
 
 #-----------#
