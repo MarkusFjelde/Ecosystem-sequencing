@@ -183,3 +183,41 @@ div_metrics %>%
   scale_fill_manual(values = category_colors) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) 
 #==============================================================================#
+#In the last part of this script we perform a non-paramtric test of differences in 
+#relative proportions at the phylum level between substrates. 
+#==============================================================================#
+
+#First we summarize the sample-level phylum abundances:
+phy_sample <- otu_data %>%
+  filter(Abundance > 0) %>%
+  group_by(Sample, Substrate, Phylum) %>%
+  summarise(abund = sum(Abundance), .groups = "drop")
+
+#Then we convert to relative abundance within each sample:
+phy_sample_rel <- phy_sample %>%
+  group_by(Sample, Substrate) %>%
+  mutate(rel_abund = abund / sum(abund)) %>%
+  ungroup()
+
+#Here we keep only the most abundant phyla with (n > 20 in this case):
+top_phyla <- phy_sample_rel %>%
+  group_by(Phylum) %>%
+  summarise(total = sum(abund), .groups = "drop") %>%
+  arrange(desc(total)) %>%
+  slice_head(n = 7) %>%
+  pull(Phylum)
+
+#Filter the relevant phyla:
+phy_sample_rel_top <- phy_sample_rel %>%
+  filter(Phylum %in% top_phyla)
+
+#Then we perform a Kruskal–Wallis test per phylum across the 26 substrates:
+kw_phylum <- phy_sample_rel_top %>%
+  group_by(Phylum) %>%
+  kruskal_test(rel_abund ~ Substrate) %>%
+  ungroup() %>%
+  mutate(p.adj = p.adjust(p, method = "fdr")) %>%
+  arrange(p.adj)
+
+kw_phylum
+#write.csv(kw_phylum, "Suppl_Table_phylum_KW.csv", row.names = FALSE)
