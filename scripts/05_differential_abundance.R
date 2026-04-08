@@ -219,5 +219,22 @@ kw_phylum <- phy_sample_rel_top %>%
   mutate(p.adj = p.adjust(p, method = "fdr")) %>%
   arrange(p.adj)
 
+#Display KW:
 kw_phylum
 #write.csv(kw_phylum, "Suppl_Table_phylum_KW.csv", row.names = FALSE)
+
+#Make phylum level table with relative abundances, 
+phy_wide <- phy_sample_rel_top %>%
+  select(Sample, Substrate, Phylum, rel_abund) %>%
+  tidyr::pivot_wider(names_from = Phylum, values_from = rel_abund, values_fill = 0)
+
+#Construct matrix with proportional abundances at phylum level:
+phy_mat <- phy_wide %>%
+  select(-Sample, -Substrate)
+
+#Run defeault Permanova
+perm_phy <- adonis2(phy_mat ~ phy_wide$Substrate, method = "bray", permutations = 999)
+
+#Test of homogeneity of dispersion with betadisper:
+bd_phy <- betadisper(vegdist(phy_mat, method = "bray"), phy_wide$Substrate)
+permutest(bd_phy)
