@@ -44,8 +44,44 @@ cca_otu <- t(nmds_subst)
 #First we hellinger transform OTU-table:
 cca_otu_hel <- decostand(cca_otu, method = "hellinger")
 
+# Bray-Curtis distance matrix
+bray_dist <- vegdist(cca_otu_hel, method = "bray")
+
 #Run PERMANOVA with 999 permutation, bray and sequential (by=terms):
 adonis_res <- adonis2(cca_otu_hel ~ substrate_fact + site_fact, 
                       permutations = 999, 
                       method = "bray",
                       by ="terms")
+
+# Dispersion test for substrate
+bd_substrate <- betadisper(bray_dist, group = substrate_fact)
+anova(bd_substrate)              # parametric test
+permutest(bd_substrate, 999)     # permutation test
+
+#Plot betadiversity and variation from centroids:
+plot(bd_substrate)
+boxplot(bd_substrate)
+
+# Dispersion test for site
+bd_site <- betadisper(bray_dist, group = site_fact)
+anova(bd_site)
+permutest(bd_site, 999)
+
+#Plot betadiversity and variation from centroids:
+plot(bd_site)
+boxplot(bd_site)
+
+#Marginal PERMANOVA
+adonis_marg <- adonis2(
+  cca_otu_hel ~ substrate_fact + site_fact,
+  permutations = 999,
+  method = "bray",
+  by = "margin"
+)
+
+#Default PERMANOVA, by = "NULL";
+adonis_N <- adonis2(
+  cca_otu_hel ~ site_fact,
+  permutations = 999,
+  method = "bray"
+)
