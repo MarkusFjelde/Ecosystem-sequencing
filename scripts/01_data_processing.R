@@ -318,3 +318,4 @@ write_csv(NN_meta, "data/NN_metadata.csv")
 write_csv(otu_rarified_df_NN, "data/NN_rarefied_OTU_table.csv")
 write_csv(otu_rarified_long_NN, "data/NN_long_OTU.csv")
 write.csv(curated_otu_data, "data/OTU_table_no_normalization.csv")
+
