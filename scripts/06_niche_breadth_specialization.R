@@ -41,10 +41,7 @@ otu_long <- otu_long %>%
 otu_summary <- otu_long %>%
   group_by(Category, Substrate, OTUId) %>%
   summarise(Count = sum(Presence)) %>%
-  ungroup() %>% 
-  mutate(Category = recode(Category,
-                           `ENVIRONMENT` = "AERIAL-AQUATIC",
-                           Feaces = "FECES")) 
+  ungroup() 
 
 #Set as variables to factor:
 otu_summary$Category <- as.factor(otu_summary$Category)
@@ -58,19 +55,6 @@ otu_summary <- otu_summary %>%
   inner_join(tax_glmm, by = "OTUId")
 
 #Below we prepare OTU table's excluding singleton OTUs:
-#Fetch singleton OTUId's:
-singleton_OTUs <- otu_total_abund %>% filter(total_abundance == 1) %>% pull(OTUId)
-
-#Identify non-singleton OTUs
-non_singletons <- otu_data %>%
-  group_by(OTUId) %>%
-  summarise(total_abundance = sum(Abundance), .groups = "drop") %>%
-  filter(total_abundance > 1)
-
-#Keep only non-singletons
-otu_data_ns <- otu_data %>%
-  semi_join(non_singletons, by = "OTUId")
-
 #Create long format excluding taxonomy: 
 otu_sample <- otu_data %>%
   group_by(OTUId, Sample) %>%
@@ -85,6 +69,19 @@ otu_sample <- otu_data %>%
 otu_total_abund <- otu_sample %>%
   group_by(OTUId) %>%
   summarise(total_abundance = sum(Abundance), .groups = "drop")
+
+#Fetch singleton OTUId's:
+singleton_OTUs <- otu_total_abund %>% filter(total_abundance == 1) %>% pull(OTUId)
+
+#Identify non-singleton OTUs
+non_singletons <- otu_data %>%
+  group_by(OTUId) %>%
+  summarise(total_abundance = sum(Abundance), .groups = "drop") %>%
+  filter(total_abundance > 1)
+
+#Keep only non-singletons
+otu_data_ns <- otu_data %>%
+  semi_join(non_singletons, by = "OTUId")
 ################################################################################
 #Prepare data and run levins.Bn to calculate each OTUs niche breadth proxy:
 # Create a vector for substrate identification of samples: s
