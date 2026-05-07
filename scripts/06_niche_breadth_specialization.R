@@ -96,7 +96,7 @@ sample_columns <- grep("^S\\d+", names(otu_data_sq), value = TRUE)
 
 #Calculate total abundance per OTU across all samples:
 otu_totals <- niche_otu %>%
-  mutate(total_abundance = rowSums(across(all_of(sample_cols)), na.rm = TRUE))
+  mutate(total_abundance = rowSums(across(all_of(sample_columns)), na.rm = TRUE))
 
 #Keep OTUs with total abundance > 10:
 keep_ids_100 <- otu_totals %>%
