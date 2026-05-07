@@ -112,12 +112,12 @@ niche_otu <- niche_otu %>% filter(!OTUId %in% singleton_OTUs)
 
 # Make sure sampleInfo matches the sample column order:
 niche_meta <- NN_meta %>%
-  filter(Sample %in% sample_cols) %>%
+  filter(Sample %in% sample_columns) %>%
   select(Sample, Substrate, loc, Category)
 
 #Match sample columns, ensure correct order:
-niche_meta <- niche_meta[match(sample_cols, niche_meta$Sample), ]
-stopifnot(all(niche_meta$Sample == sample_cols))
+niche_meta <- niche_meta[match(sample_columns, niche_meta$Sample), ]
+stopifnot(all(niche_meta$Sample == sample_columns))
 
 #Sample info rel to substrate:
 sampleInfo <- niche_meta$Substrate
