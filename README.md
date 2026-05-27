@@ -23,7 +23,7 @@ __Files__
 
 _scripts –_ this folder contains all R scripts used for analyses and data processsing in the paper.
 
-_data –_ this folder contains all data needed to run R scripts. Data generation is thoroughly described in the manuscript. s
+_data –_ this folder contains all data needed to run R scripts. Data generation is thoroughly described in the manuscript.
 
 
 
