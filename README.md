@@ -8,9 +8,9 @@ __Affiliation:__ <sup>1</sup>Section for Genetics and Evolutionary Biology, Depa
 
 __Contact:__ <sup>*</sup>m.o.fjelde@ibv.uio.no
 
-__Journal:__ NA
+__Journal:__ Molecular Ecology
 
-__Year:__ 2025  
+__Year:__ 2026  
 
 __Abstract:__ 
 
@@ -20,7 +20,7 @@ __Responsibility:__ MOF is responsible for writing code and analyses of data.
 
 __Files__ 
 
-_R scripts –_ this folder contains all R scripts used for analyses and data processsing in the paper.
+_scripts –_ this folder contains all R scripts used for analyses and data processsing in the paper.
 
 _data –_ this folder contains all data needed to run R scripts. Data generation is thoroughly described in the manuscript. s
 
