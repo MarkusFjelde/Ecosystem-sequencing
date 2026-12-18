@@ -116,9 +116,6 @@ plot_nmds <-
 #Save ordination data:
 saveRDS(plot_data_nmds, "~/data/nmds_axes_k2.rds")
 
-#Read nmds plot data [Read saved ordination axes to continue here]:
-#plot_data_nmds <- readRDS("~/Dropbox/Jobb/PHD/R/P2_3/nmds_axes_plot_data_k2_current_28_05.rds")
-
 #Compute the species scores from NMDS plot scores:
 species_scores <- vegan::wascores(plot_data_nmds[,2:3], t(nmds_subst))
 
@@ -128,8 +125,8 @@ species_scores_df <- as.data.frame(species_scores)
 #Make OTUId as rownames:
 species_scores_df$OTUId <- rownames(species_scores_df)
 
-#Optional: save species scores:
-#saveRDS(species_scores_df, "~/Dropbox/Jobb/PHD/R/P2_3/nmds_species_scores_all_updated_k2_18_06.rds")
+#Save species scores:
+saveRDS(species_scores_df, "~/data/species_scores.rds")
 
 #Cobimbe niche breadth stats with the species scores (per OTUId):
 #NOTE: RUN SCRIPT 06_niche_breadth_sepcialization to obtain niche_stats df.
